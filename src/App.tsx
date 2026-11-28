@@ -1,3 +1,4 @@
+import { useAuth } from "@pollinations/sdk/react";
 import {
     Box,
     Download,
@@ -116,8 +117,6 @@ const validateFile = (
 
     return { isValid: true };
 };
-const APP_KEY = "pk_pollinations_packaging_designer"; // Your publishable key
-const POLLINATIONS_AUTH_URL = "https://enter.pollinations.ai/authorize";
 
 function App() {
     const [uploadedImage, setUploadedImage] = useState<string | null>(null);
@@ -130,7 +129,7 @@ function App() {
     const [theme, setTheme] = useState<"light" | "dark">("light");
     const [imageLoaded, setImageLoaded] = useState<boolean>(false);
     const [file, setFile] = useState<File | null>(null);
-    const [apiKey, setApiKey] = useState<string | null>(null);
+    const { apiKey, error: authError, isHydrated, login: handleAuthenticate, logout: handleLogout } = useAuth();
     const isAuthenticated = Boolean(apiKey);
 
     useEffect(() => {
@@ -143,40 +142,7 @@ function App() {
             setTheme(savedTheme);
         }
 
-        const fragmentParams = new URLSearchParams(
-            window.location.hash.slice(1),
-        );
-        const keyFromUrl = fragmentParams.get("api_key");
-
-        if (keyFromUrl) {
-            sessionStorage.setItem("pollinations_api_key", keyFromUrl);
-            setApiKey(keyFromUrl);
-            // Clean up URL
-            window.history.replaceState(
-                {},
-                document.title,
-                window.location.pathname,
-            );
-        } else {
-            const savedKey = sessionStorage.getItem("pollinations_api_key");
-            if (savedKey) {
-                setApiKey(savedKey);
-            }
-        }
     }, []);
-
-    const handleAuthenticate = () => {
-        const params = new URLSearchParams({
-            redirect_url: window.location.href,
-            app_key: APP_KEY,
-        });
-        window.location.href = `${POLLINATIONS_AUTH_URL}?${params}`;
-    };
-
-    const handleLogout = () => {
-        sessionStorage.removeItem("pollinations_api_key");
-        setApiKey(null);
-    };
 
     const toggleTheme = () => {
         const newTheme = theme === "light" ? "dark" : "light";
@@ -503,17 +469,19 @@ ${brandName.trim() ? ` Brand name: "${brandName}".` : ""}
                         </p>
                     </div>
                     <div className="flex gap-3">
+                        {authError && <p role="alert">{authError.message}</p>}
                         {!isAuthenticated && (
                             <button
                                 type="button"
-                                onClick={handleAuthenticate}
+                                disabled={!isHydrated}
+                                    onClick={() => handleAuthenticate()}
                                 className={`group px-6 py-3 rounded-2xl font-medium transition-all duration-300 shadow-lg hover:shadow-xl ${
                                     isDark
                                         ? "bg-gradient-to-r from-green-400 to-emerald-500 text-white hover:scale-105"
                                         : "bg-gradient-to-r from-green-500 to-emerald-600 text-white hover:scale-105"
                                 }`}
                             >
-                                <span>Authenticate</span>
+                                <span>Connect Pollinations</span>
                             </button>
                         )}
                         {isAuthenticated && (

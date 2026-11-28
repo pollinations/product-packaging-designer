@@ -55,8 +55,8 @@ _Generated luxury camera packaging example_
 1. **Clone the repository:**
 
 ```bash
-git clone https://github.com/pollinations/pollinations.git
-cd pollinations/apps/product-packaging-designer
+git clone https://github.com/pollinations/product-packaging-designer.git
+cd product-packaging-designer
 ```
 
 2. **Install dependencies:**
@@ -89,7 +89,7 @@ npm run preview  # Preview production build
 This app uses the **Pollinations Image API** for AI-powered packaging generation:
 
 ```
-https://image.pollinations.ai/prompt/{prompt}?model=nanobanana&image={product_image}&quality=high
+https://gen.pollinations.ai/image/{prompt}?model=nanobanana&image={product_image}
 ```
 
 **Features used:**
@@ -97,7 +97,7 @@ https://image.pollinations.ai/prompt/{prompt}?model=nanobanana&image={product_im
 - Image-to-image generation with product integration
 - Custom prompting for different packaging styles
 - High-quality output optimization
-- No API key required (public endpoint)
+- Pollinations Connect supplies each visitor’s generation key
 
 ## File Structure
 
@@ -181,3 +181,11 @@ This app is part of the Pollinations Hacktoberfest 2025 collection. See the main
 **Made with 💜 by [pollinations.ai](https://pollinations.ai)**
 
 _Part of Hacktoberfest 2025 - Building the future of AI-powered creativity!_
+
+## Hosting
+
+The production site is [`product-packaging-designer.pollinations.app`](https://product-packaging-designer.pollinations.app/). GitHub Actions builds the `production` branch and publishes `dist` through Pollinations Sites.
+
+Visitors connect their own Pollinations accounts. For registered App Key attribution, set the public `VITE_POLLINATIONS_APP_KEY` at build time and register the exact callback URL `https://product-packaging-designer.pollinations.app/` in Enter.
+
+Originally contributed by [@prateekverma145](https://github.com/prateekverma145) in [pollinations/pollinations#4443](https://github.com/pollinations/pollinations/pull/4443).
