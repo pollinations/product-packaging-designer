@@ -133,21 +133,24 @@ function App() {
     const isAuthenticated = Boolean(apiKey);
 
     useEffect(() => {
-        // Load theme
-        const savedTheme = localStorage.getItem("theme") as
-            | "light"
-            | "dark"
-            | null;
-        if (savedTheme) {
-            setTheme(savedTheme);
+        try {
+            const savedTheme = localStorage.getItem("theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                setTheme(savedTheme);
+            }
+        } catch {
+            // Theme persistence is optional.
         }
-
     }, []);
 
     const toggleTheme = () => {
         const newTheme = theme === "light" ? "dark" : "light";
         setTheme(newTheme);
-        localStorage.setItem("theme", newTheme);
+        try {
+            localStorage.setItem("theme", newTheme);
+        } catch {
+            // The theme can still change for this page.
+        }
     };
 
     const handleImageUpload = (event: ChangeEvent<HTMLInputElement>) => {
@@ -474,7 +477,7 @@ ${brandName.trim() ? ` Brand name: "${brandName}".` : ""}
                             <button
                                 type="button"
                                 disabled={!isHydrated}
-                                    onClick={() => handleAuthenticate()}
+                                onClick={() => handleAuthenticate()}
                                 className={`group px-6 py-3 rounded-2xl font-medium transition-all duration-300 shadow-lg hover:shadow-xl ${
                                     isDark
                                         ? "bg-gradient-to-r from-green-400 to-emerald-500 text-white hover:scale-105"
