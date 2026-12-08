@@ -27,9 +27,15 @@ if (fragment.has("api_key")) {
     window.history.replaceState({}, "", window.location.pathname + window.location.search);
 }
 
+const appKey =
+    import.meta.env.VITE_POLLINATIONS_APP_KEY ??
+    (window.location.origin + window.location.pathname === "https://product-packaging-designer.pollinations.app/"
+        ? "pk_NMcgKLjdOUaRq3Sw"
+        : undefined);
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <PolliProvider appKey={import.meta.env.VITE_POLLINATIONS_APP_KEY} storage={authStorage} models={["nanobanana"]}>
+    <PolliProvider appKey={appKey} storage={authStorage} models={["nanobanana"]}>
         <App />
     </PolliProvider>
   </StrictMode>
