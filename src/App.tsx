@@ -321,8 +321,10 @@ ${brandName.trim() ? ` Brand name: "${brandName}".` : ""}
             });
 
             if (!response.ok) {
+                const failure = await response.json().catch(() => null);
                 throw new Error(
-                    "Failed to generate image. The AI service may be temporarily unavailable. Please try again later.",
+                    failure?.error?.message ??
+                        "Failed to generate image. The AI service may be temporarily unavailable. Please try again later.",
                 );
             }
 
